@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "Resume": {
+      "title": "Resume",
+      "description": "User's comprehensive resume data including personal info, experience, etc.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "ID of the user who owns this resume"
+        },
+        "personal": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "title": { "type": "string" },
+            "email": { "type": "string" },
+            "phone": { "type": "string" },
+            "address": { "type": "string" },
+            "summary": { "type": "string" },
+            "photo": { "type": "string" },
+            "linkedin": { "type": "string" },
+            "github": { "type": "string" },
+            "portfolio": { "type": "string" }
+          }
+        },
+        "education": {
+          "type": "array",
+          "items": { "$ref": "#/entities/Education" }
+        },
+        "experience": {
+          "type": "array",
+          "items": { "$ref": "#/entities/Experience" }
+        },
+        "skills": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "projects": {
+          "type": "array",
+          "items": { "$ref": "#/entities/Project" }
+        },
+        "certs": {
+          "type": "array",
+          "items": { "$ref": "#/entities/Cert" }
+        },
+        "langs": {
+          "type": "array",
+          "items": { "$ref": "#/entities/Language" }
+        },
+        "template": {
+          "type": "string",
+          "enum": ["modern", "elegant", "creative"]
+        },
+        "createdAt": {
+          "type": "timestamp"
+        },
+        "updatedAt": {
+          "type": "timestamp"
+        }
+      },
+      "required": ["userId", "personal", "template", "createdAt", "updatedAt"]
+    },
+    "Education": {
+      "title": "Education",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "degree": { "type": "string" },
+        "school": { "type": "string" },
+        "startYear": { "type": "string" },
+        "endYear": { "type": "string" },
+        "desc": { "type": "string" }
+      }
+    },
+    "Experience": {
+      "title": "Experience",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "role": { "type": "string" },
+        "company": { "type": "string" },
+        "start": { "type": "string" },
+        "end": { "type": "string" },
+        "desc": { "type": "string" }
+      }
+    },
+    "Project": {
+      "title": "Project",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "tech": { "type": "string" },
+        "link": { "type": "string" },
+        "desc": { "type": "string" }
+      }
+    },
+    "Cert": {
+      "title": "Cert",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "issuer": { "type": "string" },
+        "year": { "type": "string" }
+      }
+    },
+    "Language": {
+      "title": "Language",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "lang": { "type": "string" },
+        "level": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "resumes/{userId}": {
+      "schema": { "$ref": "#/entities/Resume" },
+      "description": "User's resume data. The document ID must match the user's Auth UID."
+    }
+  }
+}
